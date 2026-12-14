@@ -20,9 +20,20 @@ const icons = {
 export default function Hero({schema, onSelect}: {schema: UISchema, onSelect?: (endpoint: string) => void}) {
 	const {title, icon, tabs, landing = {}} = schema.header
 	const choices = tabs.filter(tab => !(tab.landing || {}).hidden)
+	const heading = landing.title || title
+	// No heading text + intrinsic dimensions: icon.src is a wordmark that carries the name, so it stands in for the h1
+	const wordmark = !heading && icon.src && icon.width && icon.height
 	return (
 		<Box sx={{paddingTop: {xs: 6, md: 10}, paddingBottom: {xs: 6, md: 10}, textAlign: "center"}}>
 			<Stack alignItems="center" spacing={2.5}>
+				{wordmark ?
+				<Box component="h1" sx={{margin: 0, width: "100%", display: "flex", justifyContent: "center"}}>
+					<Image src={icon.src} alt={icon.alt} width={icon.width} height={icon.height} priority
+						sizes="(max-width: 600px) 90vw, 560px"
+						style={{width: "100%", maxWidth: 560, height: "auto"}}
+					/>
+				</Box>:
+				<>
 				<Box sx={{
 					width: 72,
 					height: 72,
@@ -35,8 +46,10 @@ export default function Hero({schema, onSelect}: {schema: UISchema, onSelect?: (
 					<Image style={{padding: 6, objectFit: "contain"}} fill={true} sizes="72px" alt={icon.alt} src={icon.favicon} priority/>
 				</Box>
 				<Typography variant="h1" component="h1" sx={{fontSize: {xs: 32, md: 48}, maxWidth: 820}}
-					dangerouslySetInnerHTML={sanitize(landing.title || title)}
+					dangerouslySetInnerHTML={sanitize(heading)}
 				/>
+				</>
+				}
 				{landing.subtitle &&
 					<Typography variant="subtitle1" sx={{color: "text.secondary", fontSize: {xs: 15, md: 18}, maxWidth: 720}}>
 						{landing.subtitle}

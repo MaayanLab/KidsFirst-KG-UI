@@ -778,20 +778,25 @@
         }
     ],
     "header": {
-        "header": "Kids First Pan-Histology KG",
-        "title": "Kids First Pan-Histology KG",
+        "header": "",
+        "title": "",
         "background": {
             "backgroundColor": "#000",
             "contrastText": "#FFF"
         },
         "icon": {
-            "src": "https://minio.dev.maayanlab.cloud/enrichr-kg/enrichr-kg.png",
-            "favicon": "https://minio.dev.maayanlab.cloud/enrichr-kg/enrichr-kg.png",
+            "src": "/static/icons/logo-light-trimmed.png",
+            "favicon": "/static/icons/logo-icon.png",
             "faviconTitle": "KF-KG",
-            "alt": "Demo-KG",
-            "key": "Demo-KG_logo",
-            "width": 100,
-            "height": 60
+            "alt": "Pediatric Multiomics Knowledge Graph",
+            "key": "KF-KG_logo",
+            "width": 1427,
+            "height": 512,
+            "navbar": {
+                "src": "/static/icons/logo-dark-trimmed.png",
+                "width": 1336,
+                "height": 446
+            }
         },
         "landing": {
             "subtitle": "A knowledge graph linking Kids First pediatric tumor patients to their multi-omic alterations, and to the kinases, transcription factors, pathways and drugs connected to them.",
@@ -854,11 +859,11 @@
                 {
                     "component": "logo",
                     "props": {
-                        "src": "https://minio.dev.maayanlab.cloud/enrichr-kg/enrichr-kg.png",
-                        "alt": "enrichr-kg",
-                        "title": "Kids First Pan-Histology KG",
+                        "src": "/static/icons/logo-icon.png",
+                        "alt": "kf-kg",
+                        "title": "Pediatric Multiomics Knowledge Graph",
                         "color": "inherit",
-                        "size": "small"
+                        "size": "medium"
                     }
                 }
             ],

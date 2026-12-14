@@ -3,8 +3,18 @@ import Image from "next/image"
 import { Typography, Box } from "@mui/material"
 import { ElevatedIconButton } from "../Header/buttons"
 import { sanitize } from "../SanitizedHTML"
-export const Logo = ({src, alt, title, color="secondary", size, avatar}: {src: string, alt: string, title: string, color: "primary"| "secondary" | "inherit", size?: "small" | "large", avatar?: boolean}) => {
+export const Logo = ({src, alt, title, color="secondary", size, avatar, width, height}: {src: string, alt: string, title: string, color: "primary"| "secondary" | "inherit", size?: "small" | "large", avatar?: boolean, width?: number, height?: number}) => {
     const dim = size === 'large' ? 40: 32
+    // No title text + intrinsic dimensions: src is a wordmark that carries the name, so show it at its own aspect ratio
+    if (!title && width && height) {
+        return (
+            <Link href={process.env.NEXT_PUBLIC_HOMEPAGE || "/"} className='flex items-center'>
+                <Image src={src} alt={alt} width={width} height={height} priority
+                    style={{height: size === 'large' ? 52: 40, width: "auto", maxWidth: "100%", borderRadius: 8}}
+                />
+            </Link>
+        )
+    }
     return (
         <Link href={process.env.NEXT_PUBLIC_HOMEPAGE || "/"} className='flex items-center space-x-3'>
             {avatar ?

@@ -49,7 +49,13 @@ export interface UISchema {
             alt: string,
             width: number,
             height: number,
-            avatar?: boolean
+            avatar?: boolean,
+            // optional navbar-specific wordmark; falls back to src/width/height
+            navbar?: {
+                src: string,
+                width: number,
+                height: number
+            }
         },
         // when set and no tab owns "/", the root page is a landing hero that links to each tab
         landing?: {
