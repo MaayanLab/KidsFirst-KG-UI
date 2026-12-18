@@ -28,9 +28,13 @@ export const Nav = ({tabs, ui_theme, divider, title, icon, counterTop, counter}:
 		counter?: boolean,
 		counterTop?: boolean,
 		icon: {
+			src?: string,
 			favicon: string,
 			alt: string,
-			avatar?: boolean
+			width?: number,
+			height?: number,
+			avatar?: boolean,
+			navbar?: {src: string, width: number, height: number}
 		},
 		tabs: Array<{
 			endpoint: string,
@@ -60,7 +64,8 @@ export const Nav = ({tabs, ui_theme, divider, title, icon, counterTop, counter}:
 	return (
 		<Grid container justifyContent={"space-between"} alignItems={"center"}>
 			<Grid item sx={{ flexGrow: 1 }}>
-				<Logo alt={icon.alt} src={icon.favicon} title={title} avatar={icon.avatar} size='large' color="inherit"/>
+				<Logo alt={icon.alt} src={title ? icon.favicon : (icon.navbar?.src || icon.src || icon.favicon)} title={title} avatar={icon.avatar}
+					width={icon.navbar?.width || icon.width} height={icon.navbar?.height || icon.height} size='large' color="inherit"/>
 			</Grid>
 			<Grid item sx={{display: {xs: "none", sm: "none", md: "block"}}}>
 					<Stack direction={"row"} alignItems={"center"} spacing={0.5}>
