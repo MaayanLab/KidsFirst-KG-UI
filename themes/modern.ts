@@ -23,7 +23,7 @@ const ink = {
 }
 
 const accent = {
-    main: "#4F46E5",
+    main: "#3B2F8E", //"#4F46E5",
     light: "#A5B4FC",
     dark: "#3730A3",
     soft: "#EEF2FF",

@@ -9,6 +9,7 @@ import APIDoc from '@/components/APIDoc'
 import SimpleTermAndGeneSearch from '@/components/SimpleTermAndGeneSearch'
 import Tutorial from '@/components/Tutorial.mdx'
 import PatientSignal from '@/components/PatientSignal'
+import CustomQuery from '@/components/CustomQuery'
 import { Suspense } from 'react'
 import { CircularProgress } from '@mui/material'
 const AsyncComponent = async ({ component, searchParams, props, endpoint, }:
@@ -29,6 +30,7 @@ const AsyncComponent = async ({ component, searchParams, props, endpoint, }:
 	else if (component === "APIDoc") return await APIDoc({ ...props })
 	else if (component === "Tutorial") return <Tutorial />
 	else if (component === "PatientSignal") return await PatientSignal({ props, searchParams })
+	else if (component === "CustomQuery") return await CustomQuery({ props })
 	else return null
 }
 

@@ -846,12 +846,32 @@
                         "7316-1671"
                     ]
                 }
+            },
+            {
+                "endpoint": "/custom_query",
+                "label": "Custom Query",
+                "type": "page",
+                "component": "CustomQuery",
+                "landing": {
+                    "icon": "chat",
+                    "description": "Ask a question in plain language. An LLM writes a Cypher query, which is checked against the graph schema and run read-only; refine it with follow-up questions."
+                },
+                "props": {
+                    "title": "Custom Query",
+                    "description": "Ask a question about the graph in plain language. A language model writes the Cypher query, which is validated against the graph schema (and repaired if needed) before it runs read-only. Follow-up questions refine the previous query.",
+                    "examples": [
+                        "Which kinases are enriched in patient 7316-5458?",
+                        "What are the most frequently mutated genes in medulloblastoma patients?",
+                        "Which proteins interact with EGFR with a STRING score above 900?",
+                        "Show the phosphorylated sites on VIM and the patients that have them"
+                    ]
+                }
             }
         ]
     },
     "footer": {
         "style": {
-            "background": "#0F172A",
+            "background": "#2A1F5E",
             "color": "#FFF"
         },
         "layout": [
